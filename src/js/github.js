@@ -3,8 +3,24 @@
  */
 
 export async function initGithubData() {
+  const preloaderLogs = document.getElementById('preloader-logs');
+  const logToPreloader = (msg, isError = false) => {
+    if (preloaderLogs) {
+      const p = document.createElement('p');
+      p.className = isError ? 'text-terminal-amber' : 'text-terminal-green';
+      p.innerHTML = `> [SYS] ${msg}`;
+      preloaderLogs.appendChild(p);
+      preloaderLogs.scrollTop = preloaderLogs.scrollHeight;
+    }
+    if (isError) {
+      console.error(msg);
+    } else {
+      console.log(msg);
+    }
+  };
+
   try {
-    console.log("Mengambil data dari GitHub GraphQL API...");
+    logToPreloader("Connecting to Vercel Serverless Function...");
     
     // Memanggil endpoint backend Vercel lokal (tidak perlu menyisipkan token di sini)
     const response = await fetch('/api/github');
@@ -13,6 +29,7 @@ export async function initGithubData() {
       throw new Error(`API error: ${response.status} ${response.statusText}`);
     }
 
+    logToPreloader("Database connection established. Parsing telemetry...");
     const data = await response.json();
     
     // Ekstrak data dari respons GraphQL
@@ -183,6 +200,9 @@ export async function initGithubData() {
     }
 
   } catch (error) {
-    console.error('Gagal mengambil data GitHub:', error);
+    if (typeof logToPreloader === 'function') {
+      logToPreloader(`Gagal mengambil data GitHub: ${error.message}`, true);
+    }
+    throw error;
   }
 }
