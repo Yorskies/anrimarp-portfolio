@@ -16,6 +16,7 @@ import {
   initActiveNavHighlighting,
 } from './js/navigation.js';
 import { initTypewriter, initScrollReveal } from './js/animations.js';
+import { initGithubData } from './js/github.js';
 
 // ─── Initialize theme immediately (before DOM ready to prevent FOUC) ───
 initTheme();
@@ -35,4 +36,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Animations
   initTypewriter();
   initScrollReveal();
+
+  // Fetch GitHub API Data
+  initGithubData();
 });

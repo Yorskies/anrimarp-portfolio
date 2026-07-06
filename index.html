@@ -163,9 +163,9 @@
             <div class="space-y-4 flex-1 min-w-0">
 
               <!-- Status badge -->
-              <div class="inline-flex items-center gap-2 px-3 py-1 border border-terminal-green/30 bg-terminal-green/5">
-                <span class="status-dot"></span>
-                <span class="font-mono text-xs text-terminal-green font-medium">AVAILABLE_FOR_HIRE</span>
+              <div class="inline-flex items-center gap-2 px-3 py-1 border border-terminal-amber/30 bg-terminal-amber/5">
+                <span class="status-dot warning"></span>
+                <span class="font-mono text-xs text-terminal-amber font-medium">DEPLOYED @ DISKOMINFO KOTA MEDAN</span>
               </div>
 
               <!-- Name  --  Pixel font, large -->
@@ -334,6 +334,81 @@
 
 
   <!-- =============================================================
+       GIT TELEMETRY  --  GitHub Contributions Matrix
+       ============================================================= -->
+  <section id="git-telemetry" class="relative py-24 md:py-32 border-t border-terminal-border/50 bg-terminal-panel/10">
+    <div class="max-w-5xl mx-auto px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="mb-12 reveal-section">
+        <p class="font-mono text-xs text-terminal-green uppercase tracking-wider mb-3">// GIT_TELEMETRY</p>
+        <h2 class="font-pixel text-pixel-lg md:text-pixel-xl text-terminal-text">
+          Source <span class="text-terminal-green">Activity</span>
+        </h2>
+        <p class="font-mono text-sm text-terminal-dim mt-3 max-w-2xl">
+          Real-time monitoring of code commits. Synced directly from GitHub repositories over the last 18 weeks.
+        </p>
+      </div>
+
+      <!-- Telemetry Dashboard -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-0 border border-terminal-border bg-terminal-bg reveal-section">
+        
+        <!-- LEFT PANEL: Contribution Matrix (Heatmap) -->
+        <div class="lg:col-span-2 p-6 md:p-8 border-b lg:border-b-0 lg:border-r border-terminal-border">
+          <div class="flex items-center gap-2 mb-6">
+            <span class="w-2 h-2 bg-terminal-green animate-pulse"></span>
+            <span class="font-mono text-xs text-terminal-faint uppercase">COMMIT_MATRIX_SCANNED</span>
+          </div>
+          
+          <div class="overflow-x-auto pb-4 hide-scrollbar">
+            <!-- Heatmap akan di-inject ke dalam sini oleh JavaScript -->
+            <div id="github-heatmap" class="flex gap-1 w-max">
+              <!-- Loading state -->
+              <p class="font-mono text-sm text-terminal-dim animate-pulse">Establishing secure connection to GitHub API...</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4 mt-6 pt-4 border-t border-terminal-border/50">
+            <span class="font-mono text-[10px] text-terminal-faint uppercase">Less</span>
+            <div class="flex gap-1">
+              <span class="w-3 h-3 bg-terminal-bg border border-terminal-border/50"></span>
+              <span class="w-3 h-3 bg-terminal-green/20 border border-terminal-green/20"></span>
+              <span class="w-3 h-3 bg-terminal-green/40 border border-terminal-green/40"></span>
+              <span class="w-3 h-3 bg-terminal-green/70 border border-terminal-green/70"></span>
+              <span class="w-3 h-3 bg-terminal-green border border-terminal-green shadow-[0_0_5px_#10b981]"></span>
+            </div>
+            <span class="font-mono text-[10px] text-terminal-faint uppercase">More</span>
+            <div class="ml-auto">
+                <p class="font-mono text-xs text-terminal-text">Total 1 Tahun: <span id="github-total-contributions" class="text-terminal-green font-bold">---</span></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT PANEL: Activity Log -->
+        <div class="p-6 md:p-8 bg-[#0a0a0c] relative overflow-hidden flex flex-col">
+          <!-- Scanline for terminal feel -->
+          <div class="absolute inset-0 z-10 pointer-events-none opacity-20" aria-hidden="true"
+               style="background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(16,185,129,0.1) 2px, rgba(16,185,129,0.1) 4px);">
+          </div>
+          
+          <div class="flex items-center justify-between mb-4 relative z-20">
+            <span class="font-mono text-xs text-terminal-amber uppercase">// EVENT_LOG</span>
+            <span class="font-mono text-[9px] text-terminal-faint">FILTER: HIGH_ACTIVITY</span>
+          </div>
+
+          <!-- Log Container -->
+          <div id="github-activity-log" class="font-mono text-xs space-y-2 relative z-20 flex-1 overflow-y-auto max-h-[300px] pr-2">
+            <p class="text-terminal-dim">Waiting for telemetry data...</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- =============================================================
        WORK HISTORY -- Digital Archive Files
        ============================================================= -->
   <section id="experience" class="relative py-24 md:py-32">
@@ -351,7 +426,7 @@
       </div>
 
       <!-- Archive files container -->
-      <div class="space-y-8 reveal-section">
+      <div id="archive-container" class="space-y-8 reveal-section">
 
         <!-- ==========================================
              ARCHIVE FILE 001 -- Fisioprime
@@ -361,11 +436,11 @@
 
           <!-- File header bar -->
           <div class="flex flex-wrap items-center justify-between gap-2 px-5 py-2.5 border-b border-terminal-border bg-terminal-panel">
-            <div class="flex items-center gap-3">
+            <div class="flex flex-wrap items-center gap-3">
               <span class="font-mono text-xs text-terminal-green font-bold">FILE_001</span>
-              <span class="font-mono text-xs text-terminal-faint">/archives/fisioprime.sys</span>
+              <span class="font-mono text-xs text-terminal-faint break-all">/archives/fisioprime.sys</span>
             </div>
-            <div class="flex items-center gap-3">
+            <div class="flex flex-wrap items-center gap-2 mt-2 sm:mt-0">
               <span class="bracket-tag">[SYSTEM_ARCHITECTURE]</span>
               <span class="bracket-tag">[HEALTHCARE]</span>
               <span class="bracket-tag">[SAAS]</span>
@@ -530,11 +605,11 @@
 
           <!-- File header bar -->
           <div class="flex flex-wrap items-center justify-between gap-2 px-5 py-2.5 border-b border-terminal-border bg-terminal-panel">
-            <div class="flex items-center gap-3">
+            <div class="flex flex-wrap items-center gap-3">
               <span class="font-mono text-xs text-terminal-amber font-bold">FILE_002</span>
-              <span class="font-mono text-xs text-terminal-faint">/archives/avrat.sys</span>
+              <span class="font-mono text-xs text-terminal-faint break-all">/archives/avrat.sys</span>
             </div>
-            <div class="flex items-center gap-3">
+            <div class="flex flex-wrap items-center gap-2 mt-2 sm:mt-0">
               <span class="bracket-tag">[VR_THERAPY]</span>
               <span class="bracket-tag">[IoT_INTEGRATION]</span>
               <span class="bracket-tag">[RESEARCH]</span>
