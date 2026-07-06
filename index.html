@@ -20,6 +20,27 @@
 </head>
 
 <body>
+  <!-- Terminal Preloader Overlay -->
+  <div id="preloader" class="fixed inset-0 bg-[#0a0a0c] z-[9999] flex flex-col items-center justify-center p-6 transition-all duration-500 ease-out font-mono select-none">
+    <!-- Scanline effect -->
+    <div class="absolute inset-0 pointer-events-none opacity-20 z-10" style="background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(16,185,129,0.1) 2px, rgba(16,185,129,0.1) 4px);"></div>
+    
+    <div class="w-full max-w-md border border-terminal-border/80 bg-terminal-bg p-6 relative z-20 shadow-[0_0_20px_rgba(16,185,129,0.1)]">
+      <div class="flex items-center justify-between border-b border-terminal-border pb-3 mb-4">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 bg-terminal-green animate-pulse"></span>
+          <span class="text-xs text-terminal-text font-bold">SYSTEM_BOOT.EXE</span>
+        </div>
+        <span id="boot-status-badge" class="text-[10px] bracket-tag text-terminal-amber">[INITIALIZING]</span>
+      </div>
+      
+      <div id="preloader-logs" class="text-xs text-terminal-dim space-y-2 min-h-[100px] max-h-[150px] overflow-y-auto">
+        <p class="text-terminal-green">> [SYS] Powering up systems...</p>
+        <p class="text-terminal-faint">> [SYS] Fetching remote telemetry database...</p>
+      </div>
+    </div>
+  </div>
+
   <!-- CRT Scanline Overlay (subtle) -->
   <div class="scanline-overlay" aria-hidden="true"></div>
 

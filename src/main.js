@@ -22,7 +22,7 @@ import { initGithubData } from './js/github.js';
 initTheme();
 
 // ─── Initialize everything else after DOM is ready ───
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
   // Theme toggle
   bindThemeToggle();
 
@@ -33,10 +33,57 @@ document.addEventListener('DOMContentLoaded', () => {
   initBackToTop();
   initActiveNavHighlighting();
 
-  // Animations
-  initTypewriter();
-  initScrollReveal();
+  const preloader = document.getElementById('preloader');
+  const bootBadge = document.getElementById('boot-status-badge');
+  const preloaderLogs = document.getElementById('preloader-logs');
+  
+  const hidePreloader = () => {
+    if (preloader) {
+      preloader.style.opacity = '0';
+      setTimeout(() => {
+        preloader.style.display = 'none';
+        // Initialize animations only after page is visible to prevent glitches
+        initTypewriter();
+        initScrollReveal();
+      }, 500); // Wait for CSS transition
+    } else {
+      initTypewriter();
+      initScrollReveal();
+    }
+  };
 
-  // Fetch GitHub API Data
-  initGithubData();
+  try {
+    // Implement fallback timeout for fetch (e.g., 4 seconds)
+    const fetchPromise = initGithubData();
+    const timeoutPromise = new Promise((_, reject) => 
+      setTimeout(() => reject(new Error('TIMEOUT_ERROR')), 4000)
+    );
+
+    await Promise.race([fetchPromise, timeoutPromise]);
+    
+    if (bootBadge) {
+      bootBadge.textContent = '[SYNC_OK]';
+      bootBadge.className = 'text-[10px] bracket-tag text-terminal-green';
+    }
+    
+    // Give user a brief moment to see the success log before fading out
+    setTimeout(hidePreloader, 800);
+    
+  } catch (error) {
+    if (bootBadge) {
+      bootBadge.textContent = '[SYNC_FAILED]';
+      bootBadge.className = 'text-[10px] bracket-tag text-terminal-amber';
+    }
+    
+    if (preloaderLogs && error.message === 'TIMEOUT_ERROR') {
+      const p = document.createElement('p');
+      p.className = 'text-terminal-amber';
+      p.innerHTML = `> [SYS] Connection timeout. Resuming boot sequence...`;
+      preloaderLogs.appendChild(p);
+      preloaderLogs.scrollTop = preloaderLogs.scrollHeight;
+    }
+    
+    // Fallback: Still show the site after a brief delay
+    setTimeout(hidePreloader, 1500);
+  }
 });
