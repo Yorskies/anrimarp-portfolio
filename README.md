@@ -84,4 +84,6 @@ The easiest way to deploy this website is through [Vercel](https://vercel.com/):
 
 ## 📄 License
 
-This project is open-source and available under the MIT License. Feel free to fork, modify, and use it for your own personal site!
+This project is open-source and available under the [MIT License](LICENSE). Copyright (c) 2026 Anri Anugerah Marpaung. 
+
+Feel free to fork, modify, and use it for your own personal site!
