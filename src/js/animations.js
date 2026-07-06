@@ -11,6 +11,7 @@ function initTypewriter() {
   if (!typewriterEl) return;
 
   const roles = [
+    'Staff Programmer',
     'Fullstack Developer',
     'System Administrator',
     'DevOps Engineer',
