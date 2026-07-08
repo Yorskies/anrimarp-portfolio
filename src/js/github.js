@@ -124,9 +124,9 @@ export async function initGithubData() {
         const logContainer = document.getElementById('github-activity-log');
         
         if (heatmapContainer && logContainer) {
-            // Ambil 20 minggu terakhir (~4-5 bulan)
+            // Ambil 36 minggu terakhir (~8-9 bulan)
             const totalWeeks = calendar.weeks.length;
-            const recentWeeks = calendar.weeks.slice(Math.max(totalWeeks - 20, 0));
+            const recentWeeks = calendar.weeks.slice(Math.max(totalWeeks - 36, 0));
             
             heatmapContainer.innerHTML = ''; // bersihkan loading state
             
