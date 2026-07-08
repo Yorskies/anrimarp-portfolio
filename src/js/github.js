@@ -131,11 +131,31 @@ export async function initGithubData() {
             heatmapContainer.innerHTML = ''; // bersihkan loading state
             
             let logs = [];
+            let currentMonth = null;
             
             // Render grid kolom
             recentWeeks.forEach(week => {
                 const colDiv = document.createElement('div');
-                colDiv.className = 'flex flex-col gap-1';
+                colDiv.className = 'flex flex-col gap-1 relative';
+                
+                // --- Tambahan Label Bulan ---
+                const monthDiv = document.createElement('div');
+                monthDiv.className = 'h-4 relative w-full';
+                
+                if (week.contributionDays.length > 0) {
+                    const firstDayDate = new Date(week.contributionDays[0].date);
+                    const month = firstDayDate.toLocaleString('en-US', { month: 'short' });
+                    
+                    if (month !== currentMonth) {
+                        currentMonth = month;
+                        const span = document.createElement('span');
+                        span.className = 'absolute left-0 bottom-1 font-mono text-[9px] text-terminal-faint uppercase whitespace-nowrap tracking-wider';
+                        span.innerText = month;
+                        monthDiv.appendChild(span);
+                    }
+                }
+                colDiv.appendChild(monthDiv);
+                // -----------------------------
                 
                 week.contributionDays.forEach(day => {
                     const count = day.contributionCount;
