@@ -1,210 +1,129 @@
-/* =============================================================
-   PORTFOLIO — Terminal Brutalist Stylesheet
-   "Minimalist Brutalism meets Retro-Terminal"
-   Tailwind CSS v3 with PostCSS
-   ============================================================= */
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-
-/* =============================================================
-   BASE LAYER — Terminal Reset & Global Defaults
-   ============================================================= */
 @layer base {
   html {
-    @apply antialiased scroll-smooth;
+    @apply antialiased scroll-smooth bg-canvas text-ink;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
   }
 
-  /* Always dark terminal — no light mode */
   body {
-    @apply font-mono bg-terminal-bg text-terminal-text;
-    font-feature-settings: 'liga' 0;
+    @apply font-sans bg-canvas text-ink text-[15px] leading-relaxed;
   }
 
-  /* Selection highlight — terminal green */
   ::selection {
-    background-color: #10b981;
-    color: #09090b;
+    background-color: #34d399;
+    color: #0a0a0b;
   }
 
-  /* Force all border-radius to 0 globally */
-  *, *::before, *::after {
-    border-radius: 0 !important;
-  }
-
-  /* Headings use pixel font */
-  h1, h2, h3, h4, h5, h6 {
-    @apply font-pixel;
-  }
-
-  /* Links default behavior */
-  a {
-    @apply text-terminal-text transition-colors duration-200;
-  }
-  a:hover {
-    @apply text-terminal-green;
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible {
+    outline: 2px solid #34d399;
+    outline-offset: 2px;
   }
 }
 
-
-/* =============================================================
-   COMPONENTS LAYER — Brutalist Terminal Components
-   ============================================================= */
 @layer components {
-  /* --- Terminal Panel / Card --- */
-  .terminal-card {
-    @apply relative overflow-hidden p-6 md:p-8
-           bg-terminal-panel
-           border border-terminal-border
-           transition-all duration-300;
-  }
-  .terminal-card:hover {
-    @apply border-terminal-green shadow-glow;
+  .site-header {
+    @apply bg-canvas/80 backdrop-blur-md border-b border-line;
   }
 
-  /* --- Glass replaced with terminal header bar --- */
-  .glass {
-    @apply bg-terminal-bg/95 backdrop-blur-sm
-           border-b-2 border-terminal-border;
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 h-11 px-5
+           rounded-control bg-ink text-canvas font-medium text-sm
+           transition-[background-color,transform] duration-150 ease-calm
+           hover:bg-white active:scale-[0.98];
   }
 
-  /* --- Bento card → Terminal card (legacy compat) --- */
-  .bento-card {
-    @apply relative overflow-hidden p-6 md:p-8
-           bg-terminal-panel
-           border border-terminal-border
-           hover:border-terminal-green
-           hover:shadow-glow
-           transition-all duration-300;
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 h-11 px-5
+           rounded-control bg-surface/80 border border-line-strong text-ink font-medium text-sm
+           backdrop-blur-sm
+           transition-[background-color,border-color,transform] duration-150 ease-calm
+           hover:bg-raised hover:border-ink/40 active:scale-[0.98];
   }
 
-  /* --- Gradient text → Terminal green solid --- */
-  .gradient-text {
-    @apply text-terminal-green;
-    background: none;
-    -webkit-background-clip: unset;
-    -webkit-text-fill-color: unset;
-    background-clip: unset;
+  .meta-tag {
+    @apply inline-flex items-center font-mono text-xs text-ink-secondary
+           bg-raised border border-line px-2 py-0.5 tabular-nums;
   }
 
-  /* --- Terminal prompt prefix --- */
-  .terminal-prompt::before {
-    content: '> ';
-    @apply text-terminal-green font-mono;
+  .live-dot {
+    @apply inline-block w-2 h-2 bg-accent shrink-0;
   }
 
-  /* --- Section header decorator --- */
-  .section-label {
-    @apply font-pixel text-terminal-green text-pixel-sm
-           uppercase tracking-widest;
-  }
-
-  /* --- Bracketed tag (e.g., [SYSTEM_ARCHITECTURE]) --- */
-  .bracket-tag {
-    @apply inline-block font-mono text-xs
-           text-terminal-amber border border-terminal-amber/40
-           px-2 py-0.5
-           transition-all duration-200;
-  }
-  .bracket-tag:hover {
-    @apply bg-terminal-amber/10 border-terminal-amber;
-  }
-
-  /* --- System status dot --- */
-  .status-dot {
-    @apply inline-block w-2 h-2 bg-terminal-green;
-  }
-  .status-dot.warning {
-    @apply bg-terminal-amber;
-  }
-
-  /* --- Terminal button --- */
-  .terminal-btn {
-    @apply inline-flex items-center gap-2 px-6 py-3
-           font-mono text-sm font-medium
-           border-2 border-terminal-green text-terminal-green
-           bg-transparent
-           hover:bg-terminal-green hover:text-terminal-bg
-           transition-all duration-200;
-  }
-  .terminal-btn-solid {
-    @apply inline-flex items-center gap-2 px-6 py-3
-           font-mono text-sm font-medium
-           border-2 border-terminal-green
-           bg-terminal-green text-terminal-bg
-           hover:bg-transparent hover:text-terminal-green
-           transition-all duration-200;
-  }
-
-  /* --- Scanline overlay effect (subtle CRT) --- */
-  .scanline-overlay {
-    @apply pointer-events-none fixed inset-0 z-[100];
-    background: repeating-linear-gradient(
-      0deg,
-      transparent,
-      transparent 2px,
-      rgba(16, 185, 129, 0.015) 2px,
-      rgba(16, 185, 129, 0.015) 4px
-    );
+  /* Directional scrim for full-bleed concrete portrait on desktop */
+  .hero-scrim-desktop {
+    background:
+      linear-gradient(
+        90deg,
+        rgba(10, 10, 11, 0.96) 0%,
+        rgba(10, 10, 11, 0.88) 38%,
+        rgba(10, 10, 11, 0.56) 56%,
+        rgba(10, 10, 11, 0.14) 74%,
+        rgba(10, 10, 11, 0.22) 100%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(10, 10, 11, 0.55) 0%,
+        rgba(10, 10, 11, 0.0) 22%,
+        rgba(10, 10, 11, 0.0) 72%,
+        rgba(10, 10, 11, 1) 100%
+      );
   }
 }
 
-
-/* =============================================================
-   UTILITIES LAYER — Scrollbar, cursor, reveal
-   ============================================================= */
 @layer utilities {
-  /* Custom scrollbar — terminal style */
-  ::-webkit-scrollbar {
-    width: 6px;
-  }
-  ::-webkit-scrollbar-track {
-    background: #09090b;
-  }
-  ::-webkit-scrollbar-thumb {
-    background: #3f3f46;
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: #10b981;
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
   }
 
-  /* Typewriter cursor blink — terminal green block */
-  .typewriter-cursor::after {
-    content: '█';
-    @apply animate-blink text-terminal-green ml-0.5;
+  .enter-fade {
+    animation: enterFade 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
-  /* Scroll reveal */
   .revealed {
     opacity: 1 !important;
     transform: translateY(0) !important;
   }
 
-  /* Grayscale image filter (default on, color on hover) */
-  .img-terminal {
-    @apply grayscale transition-all duration-300;
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
   }
-  .img-terminal:hover {
-    @apply grayscale-0;
+  ::-webkit-scrollbar-track {
+    background: #0a0a0b;
   }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(244, 244, 245, 0.16);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(244, 244, 245, 0.3);
+  }
+}
 
-  /* Terminal text glow on hover */
-  .text-glow:hover {
-    text-shadow: 0 0 8px rgba(16, 185, 129, 0.5);
+@keyframes enterFade {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
   }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 
-  /* Pixel border decoration */
-  .pixel-border {
-    border-style: solid;
-    border-width: 2px;
-    border-image: repeating-linear-gradient(
-      90deg,
-      #3f3f46 0px,
-      #3f3f46 4px,
-      transparent 4px,
-      transparent 8px
-    ) 2;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

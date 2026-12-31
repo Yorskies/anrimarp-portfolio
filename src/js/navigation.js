@@ -117,11 +117,11 @@ function initActiveNavHighlighting() {
 
       if (scrollPos >= top && scrollPos < top + height) {
         navLinks.forEach((link) => {
-          link.classList.remove('text-primary', 'dark:text-surface', 'bg-primary/5', 'dark:bg-surface/5');
-          link.classList.add('text-muted');
+          link.classList.remove('text-ink');
+          link.classList.add('text-ink-muted');
           if (link.getAttribute('href') === `#${id}`) {
-            link.classList.remove('text-muted');
-            link.classList.add('text-primary', 'dark:text-surface');
+            link.classList.remove('text-ink-muted');
+            link.classList.add('text-ink');
           }
         });
       }

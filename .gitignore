@@ -30,3 +30,6 @@ dist-ssr
 .env.*
 *.local
 .vercel
+
+# Playwright MCP temporary snapshots/screenshots
+.playwright-mcp/

@@ -1,39 +1,15 @@
 /**
- * theme.js — Dark / Light Mode Toggle
- * Reads preference from localStorage or system, persists choice.
+ * theme.js — Permanently keeps dark terminal theme active.
  */
 
 const html = document.documentElement;
 
-/**
- * Initialize theme from localStorage or system preference.
- */
 function initTheme() {
-  if (
-    localStorage.getItem('theme') === 'dark' ||
-    (!localStorage.getItem('theme') &&
-      window.matchMedia('(prefers-color-scheme: dark)').matches)
-  ) {
-    html.classList.add('dark');
-  } else {
-    html.classList.remove('dark');
-  }
+  html.classList.add('dark');
 }
 
-/**
- * Bind click event to the theme toggle button.
- */
 function bindThemeToggle() {
-  const themeToggle = document.getElementById('theme-toggle');
-  if (!themeToggle) return;
-
-  themeToggle.addEventListener('click', () => {
-    html.classList.toggle('dark');
-    localStorage.setItem(
-      'theme',
-      html.classList.contains('dark') ? 'dark' : 'light'
-    );
-  });
+  // No-op: theme is locked to dark mode for consistent brand contrast.
 }
 
 export { initTheme, bindThemeToggle };
