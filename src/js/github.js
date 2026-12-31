@@ -31,25 +31,31 @@ export async function initGithubData() {
 
     const logs = [];
     let currentMonth = null;
+    let lastLabelIndex = -2;
+    const weekMonth = (w) =>
+      w?.contributionDays?.length
+        ? new Date(w.contributionDays[0].date).toLocaleString('id-ID', { month: 'short' })
+        : null;
 
-    recentWeeks.forEach((week) => {
+    recentWeeks.forEach((week, index) => {
       const colDiv = document.createElement('div');
       colDiv.className = 'flex flex-col gap-1';
 
       const monthDiv = document.createElement('div');
       monthDiv.className = 'h-4 relative w-full';
 
-      if (week.contributionDays.length > 0) {
-        const firstDayDate = new Date(week.contributionDays[0].date);
-        const month = firstDayDate.toLocaleString('id-ID', { month: 'short' });
-
-        if (month !== currentMonth) {
-          currentMonth = month;
-          const span = document.createElement('span');
-          span.className = 'absolute left-0 bottom-0.5 font-mono text-[11px] text-ink-muted whitespace-nowrap';
-          span.textContent = month;
-          monthDiv.appendChild(span);
-        }
+      const month = weekMonth(week);
+      const nextMonth = weekMonth(recentWeeks[index + 1]);
+      // Skip partial leading/adjacent month so labels never collide
+      if (month && month !== currentMonth && index - lastLabelIndex >= 2 && !(index === 0 && nextMonth && nextMonth !== month)) {
+        currentMonth = month;
+        lastLabelIndex = index;
+        const span = document.createElement('span');
+        span.className = 'absolute left-0 bottom-0.5 font-mono text-[11px] text-ink-muted whitespace-nowrap';
+        span.textContent = month;
+        monthDiv.appendChild(span);
+      } else if (month && month !== currentMonth) {
+        currentMonth = month;
       }
       colDiv.appendChild(monthDiv);
 
