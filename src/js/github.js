@@ -113,7 +113,7 @@ export async function initGithubData() {
       logContainer.appendChild(row);
     });
   } catch {
-    if (totalElement) totalElement.textContent = '—';
+    if (totalElement) totalElement.textContent = '-';
     if (heatmapContainer) {
       heatmapContainer.textContent = '';
       const msg = document.createElement('p');
